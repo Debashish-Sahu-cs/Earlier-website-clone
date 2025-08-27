@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>samaro.ai</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        .header-sticky{
+            position: sticky;
+            z-index: 50000;
+        }
+        .feedbacks{
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #3D495B;
+            font-weight: 600;
+            background-color: #F0EAE7;
+            border: 1.5px solid rgb(223, 223, 223);
+            border-radius: 100px;
+            height: fit-content;
+            width: fit-content;
+            padding: 5.5px;
+            padding-right: 12px;
+        }
+        #feedback{
+            margin-left: 3px;
+        }
+
+        .container{
+            position: relative;
+        }
+        
+        .slider-wrapper {
+            display: flex;
+            animation: slide 20s linear infinite;
+            width: max-content; /*Ensure the wrapper adjusts to content width*/
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%); /* Adjust to half for seamless looping*/
+            }
+        }
+
+        #solution{
+            margin-left: auto;
+            margin-right: auto;
+            width: 131.92px;
+            display: flex;
+            padding: 8px 12px 8px 12px;
+            border-radius: 100px;
+            border: 1px solid #dadae7;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        .font-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+    </style>
+
+</head>
+<body>
+    <nav class="bg-white shadow-md header-sticky">
+        <div class="container mx-auto px-4 flex items-center justify-between py-4 ">
+            <a href="#" class="flex items-center">
+                <img src="https://framerusercontent.com/images/QIOvgXKPEVIPMZ3GE7z6Ek32HI.png" alt="samaro logo" class="h-12">
+            </a>
+            <button class="lg:hidden text-gray-500 focus:outline-none" id="navbar-toggle">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+            <div class="hidden lg:flex space-x-6 items-center" id="navbar-menu">
+                <a href="#" class="text-gray-700 hover:text-blue-500">Solutions</a>
+                <a href="#" class="text-gray-700 hover:text-blue-500">Sample Galleries</a>
+                <a href="#" class="text-gray-700 hover:text-blue-500">Case Studies & Blogs</a>
+                <a href="#" class="text-gray-700 hover:text-blue-500">Pricing</a>
+                <a href="#" class="text-gray-700 hover:text-blue-500">Invites</a>
+                <a href="#" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Login</a>
+            </div>
+        </div>
+        <div class="lg:hidden hidden" id="mobile-menu">
+            <div class="flex flex-col space-y-2 px-4 py-2">
+                <a href="#" class="text-gray-700 hover:text-blue-500">Solutions</a>
+                <a href="#" class="text-gray-700 hover:text-blue-500">Sample Galleries</a>
+                <a href="#" class="text-gray-700 hover:text-blue-500">Case Studies & Blogs</a>
+                <a href="#" class="text-gray-700 hover:text-blue-500">Pricing</a>
+                <a href="#" class="text-gray-700 hover:text-blue-500">Invites</a>
+                <a href="#" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Login</a>
+            </div>
+        </div>
+        <script>
+            const toggleButton = document.getElementById('navbar-toggle');
+            const menu = document.getElementById('navbar-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            toggleButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        </script>
+    </nav>
+
+    <div class="container text-center my-5">
+        
+
+        <div class="feedbacks d-flex align-items-center justify-content-center gap-3 text-center">
+            <img src="https://framerusercontent.com/images/VLgy4LHFmPRcroCjnlXTid9rvcc.png" class="img-fluid rounded-circle border border-secondary" alt="man image" id="first" style="width: 50px; height: 50px;">
+            <img src="https://framerusercontent.com/images/UENPQ6M5gthstqeACgcVeN76TZk.png" class="img-fluid rounded-circle border border-secondary" alt="man image" id="second" style="width: 50px; height: 50px;">
+            <p id="feedback" class="mb-0">Loved by 210K+ users</p>
+        </div>
+
+        <h1 class="display-4">
+            <span class="text-primary">AI</span> Photo <span class="text-primary">Sharing &</span> Event <br> Experience <span class="text-primary">App</span>
+        </h1>
+        <p class="lead">AI Photo Sharing | Guest Photo Collection | Digital Invites | RSVP</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="#" class="btn btn-primary">Get Started</a>
+            <a href="#" class="btn btn-outline-primary background-color-none">Business Signup</a>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="max-w-4xl mx-auto p-4">
+            <div class="bg-white rounded-lg shadow-lg p-4">
+                <img src="https://framerusercontent.com/images/9kCfZ2eiKomE3H7I2h2TtxOwGw.png" alt="Screenshot of the event platform" class="w-full rounded-lg" height="400" width="800"/>
+                <div class="bg-gray-200 rounded-lg p-4 mt-8">
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fas fa-bullhorn text-xl mr-2"></i>
+                        <span class="text-lg font-semibold">
+                            World's first AI powered event experiences platform.
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex flex-col items-center p-4 border border-gray-300 rounded-lg">
+                            <i class="fas fa-calendar-alt text-3xl mb-2"></i>
+                            <span class="text-center font-semibold">
+                                Host your event on Samaro
+                            </span>
+                        </div>
+                        <div class="flex flex-col items-center p-4 border border-gray-300 rounded-lg">
+                            <i class="fas fa-users text-3xl mb-2"></i>
+                            <span class="text-center font-semibold">
+                                Add guests, send invites and manage RSVP's
+                            </span>
+                        </div>
+                        <div class="flex flex-col items-center p-4 border border-gray-300 rounded-lg">
+                            <i class="fas fa-upload text-3xl mb-2"></i>
+                            <span class="text-center font-semibold">
+                                Guest upload media on App or WhatsApp Bot
+                            </span>
+                        </div>
+                        <div class="flex flex-col items-center p-4 border border-gray-300 rounded-lg">
+                            <i class="fas fa-camera text-3xl mb-2"></i>
+                            <span class="text-center font-semibold">
+                                Guests upload selfie to get their photos
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <div class="slidesection text-center my-5">
+                <p id="trustofsamaro" class="mb-4 font-weight-bold">
+                    Trusted by 1000+ businesses across the world
+                </p>
+                <div class="marquee-container" style="width: 50%; margin: 0 auto; overflow: hidden; position: relative;">
+                    <div class="marquee" style="display: flex; animation: marquee 20s linear infinite;">
+                        <img src="https://framerusercontent.com/images/NEkl2k7RWwpJRxQkjstHfbfaH5E.png" class="img-fluid mx-2" alt="image" style="width: 100px; height: auto;">
+                        <img src="https://framerusercontent.com/images/bV5Q7ZUkizKnKK51B523XNPTmA.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <img src="https://framerusercontent.com/images/2BjYyiVTtmksd8UbjYHI1c0jnxo.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <img src="https://framerusercontent.com/images/yZH8iIe3MQibzVzLgE2WfDDd1z8.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <img src="https://framerusercontent.com/images/uuFQQZEY7A7KTZ09X1NRwpVIwf4.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <img src="https://framerusercontent.com/images/tkH8aWpYVs6AnvxVdnapns0HdI.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <!-- Duplicate images for seamless infinite scrolling -->
+                        <img src="https://framerusercontent.com/images/NEkl2k7RWwpJRxQkjstHfbfaH5E.png" class="img-fluid mx-2" alt="image" style="width: 100px; height: auto;">
+                        <img src="https://framerusercontent.com/images/bV5Q7ZUkizKnKK51B523XNPTmA.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <img src="https://framerusercontent.com/images/2BjYyiVTtmksd8UbjYHI1c0jnxo.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <img src="https://framerusercontent.com/images/yZH8iIe3MQibzVzLgE2WfDDd1z8.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <img src="https://framerusercontent.com/images/uuFQQZEY7A7KTZ09X1NRwpVIwf4.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                        <img src="https://framerusercontent.com/images/tkH8aWpYVs6AnvxVdnapns0HdI.png" class="img-fluid mx-2" alt="image" style="width: 100px;">
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .marquee-container::before,
+                .marquee-container::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    width: 50px; /* Adjust width for blur effect */
+                    height: 100%;
+                    background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+                    z-index: 1;
+                    pointer-events: none;
+                }
+
+                .marquee-container::before {
+                    left: 0;
+                }
+
+                .marquee-container::after {
+                    right: 0;
+                    background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+                }
+
+                @keyframes marquee {
+                    0% {
+                        transform: translateX(0);
+                    }
+                    100% {
+                        transform: translateX(-50%);
+                    }
+                }
+            </style>
+
+
+        </div>
+
+        <div class="solutionsection text-center my-5">
+            <div class="solution d-flex justify-content-center align-items-center" id="solution">
+                <!-- Add meaningful content here or remove this div if unnecessary -->
+                <img src="https://framerusercontent.com/images/EspZhxaQpwSLxcjYlhnHzzvE98.svg" alt="Flag image" class="me-2" style="width: 40px; height: auto;">
+                <p class="mb-0 fw-bold text-primary">Solutions</p>
+            </div>
+            </div>
+            <div class="d-flex justify-content-center align-items-center" style="height: 100px; font-size: 60px; display: flex;">
+                <h2 class="fw-bold mb-4 text-center">One Samaro, many Solutions</h2>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 g-2"> <!-- Reduced gap from g-3 to g-2 -->
+            <div class="col d-flex flex-column align-items-center">
+            <a href="#" class="text-decoration-none text-center">
+            <div class="card border-0">
+                <img src="https://framerusercontent.com/images/n39EdWpLVoTxDaU9bsxQhWfL8lU.png" class="card-img-top rounded mx-auto" alt="Event planners" style="width: 40%;">
+                <div class="card-body p-2">
+                <h5 class="card-title text-center text-dark">Event Planners</h5>
+                </div>
+            </div>
+            </a>
+            </div>
+            <div class="col d-flex flex-column align-items-center">
+            <a href="#" class="text-decoration-none text-center">
+            <div class="card border-0">
+                <img src="https://framerusercontent.com/images/m2vcNpbP6Wxkc9ZBHhnET9Oidok.png" class="card-img-top rounded mx-auto" alt="Photographers" style="width: 40%;">
+                <div class="card-body p-2">
+                <h5 class="card-title text-center text-dark">Photographers</h5>
+                </div>
+            </div>
+            </a>
+            </div>
+            <div class="col d-flex flex-column align-items-center">
+            <a href="#" class="text-decoration-none text-center">
+            <div class="card border-0">
+                <img src="https://framerusercontent.com/images/D0Biql8GQOLp0RwwTaosWlqA9ZE.png" class="card-img-top rounded mx-auto" alt="Hosts" style="width: 40%;">
+                <div class="card-body p-2">
+                <h5 class="card-title text-center text-dark">Hosts</h5>
+                </div>
+            </div>
+            </a>
+            </div>
+            <div class="col d-flex flex-column align-items-center">
+            <a href="#" class="text-decoration-none text-center">
+            <div class="card border-0">
+                <img src="https://framerusercontent.com/images/a5Sh9zQvY7VCnPQH57m7ITMrOyo.png" class="card-img-top rounded mx-auto" alt="Organisations" style="width: 40%;">
+                <div class="card-body p-2">
+                <h5 class="card-title text-center text-dark">Organisations</h5>
+                </div>
+            </div>
+            </a>
+            </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="container my-5">
+        <div class="text-center mb-4">
+            <h1 id="offerheading" class="display-5 fw-bold">What Samaro Offers You</h1>
+            <p id="text" class="lead">Unlock More Possibilities with Samaro's Additional Features</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <img src="https://framerusercontent.com/images/HmqTg8Nse4v2obMX1ui8dDTGk.svg" alt="Smart WhatsApp Bot" class="img-fluid" style="width: 60px;">
+                        </div>
+                        <h5 class="card-title fw-bold">Smart WhatsApp Bot</h5>
+                        <p class="card-text">Send event reminders & collect media from guests</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <img src="https://framerusercontent.com/images/bGhE7cRnz6GdXD8qap1I0Az8Xkk.svg" alt="4K Video Support" class="img-fluid" style="width: 60px;">
+                        </div>
+                        <h5 class="card-title fw-bold">4K Video Support</h5>
+                        <p class="card-text">Supports videos natively without any compression</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <img src="https://framerusercontent.com/images/d2OlJHP5hHVWizZrx0dkBnzHdy8.svg" alt="Animated Digital Invites" class="img-fluid" style="width: 60px;">
+                        </div>
+                        <h5 class="card-title fw-bold">Animated Digital Invites</h5>
+                        <p class="card-text">Personalised Themes, smooth animations & seamless sharing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container my-5">
+        <div class="text-center mb-4">
+            <h1 class="display-5 fw-bold">Other Platforms vs Samaro</h1>
+            <p class="lead">See how Samaro outperforms other platforms with superior features, seamless integration, and unmatched efficiency.</p>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card border-secondary mb-3">
+                    <div class="card-header bg-secondary text-white text-center">
+                        <h5 class="mb-0">Other Platforms</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/avw0m9xAmYrsvm9KA6B7HbTVr6I.svg" alt="icon" class="me-2" style="width: 24px;">
+                                No native support for Videos
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/avw0m9xAmYrsvm9KA6B7HbTVr6I.svg" alt="icon" class="me-2" style="width: 24px;">
+                                No WhatsApp Bot
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/avw0m9xAmYrsvm9KA6B7HbTVr6I.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Plan based media size & FR limits
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/avw0m9xAmYrsvm9KA6B7HbTVr6I.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Poor UI & no gallery themes
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/avw0m9xAmYrsvm9KA6B7HbTVr6I.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Support only jpg & no other media format
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/avw0m9xAmYrsvm9KA6B7HbTVr6I.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Media compression
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/avw0m9xAmYrsvm9KA6B7HbTVr6I.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Interface not responsive on mobile
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <img src="https://framerusercontent.com/images/avw0m9xAmYrsvm9KA6B7HbTVr6I.svg" alt="icon" class="me-2" style="width: 24px;">
+                                No digital invites & RSVP
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-primary mb-3">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h5 class="mb-0">Samaro</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/3CzLDg3W3Sbj1QSXOsNeK8TxX8.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Support 4k Videos
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/3CzLDg3W3Sbj1QSXOsNeK8TxX8.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Smart Samaro WhatsApp Bot
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/3CzLDg3W3Sbj1QSXOsNeK8TxX8.svg" alt="icon" class="me-2" style="width: 24px;">
+                                30 MB per Photo & 5GB per Video all plans
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/3CzLDg3W3Sbj1QSXOsNeK8TxX8.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Intuitive UI & 14+ Gallery Themes
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/3CzLDg3W3Sbj1QSXOsNeK8TxX8.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Supports gif, heif, heic, png, jpg, jpeg, mov, mp4 etc.
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/3CzLDg3W3Sbj1QSXOsNeK8TxX8.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Access original quality
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/3CzLDg3W3Sbj1QSXOsNeK8TxX8.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Fully Responsive across devices
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://framerusercontent.com/images/3CzLDg3W3Sbj1QSXOsNeK8TxX8.svg" alt="icon" class="me-2" style="width: 24px;">
+                                Beautiful Invites with RSVP
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <div class="bg-light p-4 rounded shadow">
+                <h2 class="fw-bold">Hurry! Flat 50% off</h2>
+                <p class="lead">Host your next event for free with Samaro and bring your ideas to life!</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="#" class="btn btn-primary">Sign Up</a>
+                    <a href="#" class="btn btn-success">WhatsApp Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="flex flex-col items-center py-10" style="background-color: #A55578; color: white;">
+        <h1 class="text-4xl font-pacifico">Samaro.ai</h1>
+        <p class="mt-2 text-lg">World’s first AI powered event experiences platform</p>
+        <div class="flex space-x-4 mt-4">
+            <a href="#" class="bg-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                <i class="fab fa-linkedin text-purple-600"></i>
+            </a>
+            <a href="#" class="bg-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                <i class="fab fa-instagram text-purple-600"></i>
+            </a>
+            <a href="#" class="bg-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                <i class="fab fa-youtube text-purple-600"></i>
+            </a>
+            <a href="#" class="bg-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                <span class="text-purple-600">x</span>
+            </a>
+            <a href="#" class="bg-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                <i class="fab fa-facebook text-purple-600"></i>
+            </a>
+        </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center py-10" style="background-color: #A55578; color: white;">
+        <div>
+            <h2 class="font-bold mb-2">Product</h2>
+            <ul>
+                <li><a href="#" class="hover:underline">Blogs</a></li>
+                <li><a href="#" class="hover:underline">Pricing</a></li>
+                <li><a href="#" class="hover:underline">FAQ's</a></li>
+                <li><a href="#" class="hover:underline">Comparision</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2 class="font-bold mb-2">Website</h2>
+            <ul>
+                <li><a href="#" class="hover:underline">Chat Support</a></li>
+                <li><a href="#" class="hover:underline">Schdule Demo</a></li>
+                <li><a href="#" class="hover:underline">Feature Request</a></li>
+                <li><a href="#" class="hover:underline">Report Bug</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2 class="font-bold mb-2">Company</h2>
+            <ul>
+                <li><a href="#" class="hover:underline">About Us</a></li>
+                <li><a href="#" class="hover:underline">Contact Us</a></li>
+                <li><a href="#" class="hover:underline">Help</a></li>
+                <li><a href="#" class="hover:underline">Careers</a></li>
+                <li><a href="#" class="hover:underline">Case Studies</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2 class="font-bold mb-2">Support</h2>
+            <ul>
+                <li><a href="#" class="hover:underline">Refund Policy</a></li>
+                <li><a href="#" class="hover:underline">Terms & Condition</a></li>
+                <li><a href="#" class="hover:underline">Shipping Policy</a></li>
+                <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            </ul>
+        </div>
+    </div>
+    </div>
+
+
+    <footer class="bg-light text-center py-4">
+        <p>© 2025 Samaro.ai. All rights reserved</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
